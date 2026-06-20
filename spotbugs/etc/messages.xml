@@ -6978,6 +6978,27 @@ f. e. call <code>myString.lastIndexOf('.')</code> instead of <code>myString.last
 ]]>
     </Details>
   </BugPattern>
+  <BugPattern type="ICA_TOSTRING_WHEN_APPENDING">
+    <ShortDescription>Inefficient toString() call when appending to Appendable</ShortDescription>
+    <LongDescription>{1} calls toString() on a CharSequence before passing it to Appendable.append()</LongDescription>
+    <Details>
+<![CDATA[
+<p>This code calls <code>toString()</code> on a <code>CharSequence</code> (such as
+<code>StringBuilder</code> or <code>StringBuffer</code>) and passes the result to an
+<code>Appendable.append(String)</code> method. Because <code>Appendable</code> already
+defines <code>append(CharSequence)</code>, the <code>toString()</code> call creates an
+unnecessary intermediate <code>String</code> object.</p>
+<p>For example, instead of:</p>
+<pre>
+sb.append(builder.toString());
+</pre>
+<p>prefer:</p>
+<pre>
+sb.append(builder);
+</pre>
+]]>
+    </Details>
+  </BugPattern>
   <BugPattern type="ITA_INEFFICIENT_TO_ARRAY">
     <ShortDescription>Method uses toArray() with zero-length array argument</ShortDescription>
     <LongDescription>{1} uses Collection.toArray() with zero-length array argument</LongDescription>
@@ -10168,6 +10189,7 @@ Using floating-point variables should not be used as loop counters, as they are 
   <BugCode abbrev="SBSC">String concatenation in loop using + operator</BugCode>
   <BugCode abbrev="IIL">Inefficient code which can be moved outside the loop</BugCode>
   <BugCode abbrev="IIO">Inefficient use of String.indexOf(String) or String.lastIndexOf(String)</BugCode>
+  <BugCode abbrev="ICA">Inefficient use of toString() when appending CharSequence to Appendable</BugCode>
   <BugCode abbrev="ITA">Inefficient use of collection.toArray(new Foo[0])</BugCode>
   <BugCode abbrev="SW">Swing coding rules</BugCode>
   <BugCode abbrev="IJU">Improperly implemented JUnit TestCase</BugCode>

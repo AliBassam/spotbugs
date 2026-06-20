@@ -536,6 +536,8 @@
                     reports="IIL_PREPARE_STATEMENT_IN_LOOP,IIL_PATTERN_COMPILE_IN_LOOP,IIL_PATTERN_COMPILE_IN_LOOP_INDIRECT,IIL_ELEMENTS_GET_LENGTH_IN_LOOP"/>
           <Detector class="edu.umd.cs.findbugs.detect.InefficientIndexOf" speed="fast" disabled="true"
                     reports="IIO_INEFFICIENT_INDEX_OF,IIO_INEFFICIENT_LAST_INDEX_OF"/>
+          <Detector class="edu.umd.cs.findbugs.detect.InefficientAppendingCharSequence" speed="fast" disabled="true"
+                    reports="ICA_TOSTRING_WHEN_APPENDING"/>
           <Detector class="edu.umd.cs.findbugs.detect.InefficientToArray" speed="fast" disabled="true"
                     reports="ITA_INEFFICIENT_TO_ARRAY"/>
           <Detector class="edu.umd.cs.findbugs.detect.InvalidJUnitTest" speed="fast"
@@ -1161,6 +1163,8 @@
           <BugPattern abbrev="IIO" type="IIO_INEFFICIENT_INDEX_OF" category="PERFORMANCE"
                     experimental="true"/>
           <BugPattern abbrev="IIO" type="IIO_INEFFICIENT_LAST_INDEX_OF" category="PERFORMANCE"
+                    experimental="true"/>
+          <BugPattern abbrev="ICA" type="ICA_TOSTRING_WHEN_APPENDING" category="PERFORMANCE"
                     experimental="true"/>
           <BugPattern abbrev="ITA" type="ITA_INEFFICIENT_TO_ARRAY" category="PERFORMANCE"
                     experimental="true"/>
